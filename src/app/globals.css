@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dark: var(--dark);
+  --color-light: var(--light);
+  --color-muted-text: var(--muted-text);
+  --color-muted-text-dark: var(--muted-text-dark);
+  --color-border-subtle: var(--border-subtle);
+  --color-bronze: var(--bronze);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #14181f;
+  --dark: #14181f; /* dark charcoal / navy — sections + footer */
+  --light: #f2f1ee; /* warm off-white light sections */
+  --bronze: #b0895c; /* muted bronze / gold accent */
+  --navy: #0f1622; /* deep navy */
+  --muted-text: #9a9a9a; /* muted grey on light bg (two-tone continuation) */
+  --muted-text-dark: #7d8080; /* muted grey on dark bg */
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-on-dark: rgba(255, 255, 255, 0.16);
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Shared layout container: max-width ~1360 with 40px side padding */
+.fre-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+@media (max-width: 768px) {
+  .fre-container {
+    padding-inline: 20px;
+  }
+}
+
+/* Small section label (e.g. "Why FIND", "Steps:", "For Agents") */
+.fre-label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Two-tone reveal text: foreground lead + muted continuation.
+   `.fre-muted` marks the trailing portion. On dark sections add `.on-dark`. */
+.fre-muted {
+  color: var(--muted-text);
+}
+.on-dark .fre-muted,
+.fre-muted.on-dark {
+  color: var(--muted-text-dark);
+}
+
+/* Reveal-on-scroll wrapper (fade + rise). Toggled by IntersectionObserver via
+   the [data-reveal] attribute → adds `is-visible`. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Slow Ken-Burns drift for still hero-style imagery */
+@keyframes fre-kenburns {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+}
+.fre-kenburns {
+  animation: fre-kenburns 24s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fre-kenburns {
+    animation: none;
+  }
+}
